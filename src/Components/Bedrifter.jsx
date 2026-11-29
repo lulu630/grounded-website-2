@@ -63,12 +63,13 @@ function Bedrifter() {
 
         // Release the section as soon as the timed animation finishes.
         trigger.kill();
-        ScrollTrigger.refresh();
 
-        // Keep the section in place when removing the temporary pin space.
+        // Restore the scroll position before refreshing other section triggers.
         if (wasPinned) {
-          window.scrollBy(0, section.getBoundingClientRect().top - topBefore);
+          trigger.scroll(window.scrollY + section.getBoundingClientRect().top - topBefore);
         }
+
+        ScrollTrigger.refresh();
       },
     });
 
