@@ -83,7 +83,6 @@
 }
 
 
-.footer__links,
 .footer__bottom {
   font-size: clamp(13px, 1.1vw, 14px);
   line-height: 1.7;
@@ -275,8 +274,6 @@
 }
 
 
-
-
 .hero__button:hover {
   border-color: var(--accent);
 }
@@ -333,18 +330,18 @@
 
 
 .hero__title {
-  /* text-transform: uppercase; */
   font-size: clamp(48px, 5vw, 100px);
   font-family: "PP Mori", serif;
   line-height: 1.1;
 }
 
 
-.hero__text {
-  font-family: "Lunea", sans-serif;
+.hero__text,
+.footer__links,
+.footer__email {
   font-weight: 400;
-  font-size: clamp(16px, 1.5vw, 24px);
-  letter-spacing: 0.08em;
+  font-size: clamp(16px, 1.5vw, 20px);
+  letter-spacing: 0.06em;
   line-height: 1.65;
 }
 
@@ -404,7 +401,11 @@
 
   .hero__text {
     margin-top: auto;
-    font-family: inherit;
+  }
+
+  .hero__text,
+  .footer__links,
+  .footer__email {
     letter-spacing: normal;
     line-height: 1.6;
   }
@@ -782,7 +783,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 44px;
   text-align: center;
 }
 
@@ -800,59 +801,55 @@
 /*------------ FOOTER SECTION ------------ */
 
 .footer {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: 0;
-  color: var(--text);
-  clip-path: inset(0);
+  margin-top: clamp(32px, 4vw, 64px);
+  padding: 48px 6% 24px;
+  /* border-top: 1px solid var(--bg); */
+  color: var(--text-on-dark);
+  background-color: var(--accent);
 }
-
-
-.footer__cover {
-  position: relative;
-  z-index: 2;
-  padding: 140px 6% 80px;
-  background: var(--page-gradient);
-  background-attachment: fixed;
-  background-size: 100vw 100vh;
-  background-position: 0 0;
-  background-repeat: no-repeat;
-}
-
 
 .footer__info {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 14vw, 200px);
-  width: 100%;
-  max-width: 800px;
-  margin-inline: auto;
-  text-align: center;
-
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
 }
 
-
-.footer__heading {
-  margin-bottom: 36px;
+.footer__logo {
   font-family: "PP Mori", sans-serif;
-  font-size: clamp(20px, 2vw, 24px);
-  line-height: 1.2;
-  position: relative;
-  text-decoration: none;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding-inline: clamp(16px, 2vw, 32px);
+  border-inline: 1px solid var(--bg);
 }
 
 
 .footer__links {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px clamp(16px, 2.5vw, 40px);
   margin: 0;
   padding: 0;
   list-style: none;
+
 }
 
+
+.footer__links a,
+.footer__email {
+  white-space: nowrap;
+}
 
 .footer a {
   color: inherit;
@@ -860,90 +857,59 @@
   transition: color 0.2s ease;
 }
 
-
 .footer a:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 
-
-.footer__contact {
-  min-width: 0;
-}
-
-
-.footer__contact a {
-  overflow-wrap: anywhere;
-}
-
-
-.footer__logo {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  overflow: hidden;
+.footer__bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto 0;
   text-align: center;
 }
 
-
-.footer__logo-text {
-  display: block;
-  color: var(--footer-logo);
-  font-family: "PP Mori", sans-serif;
-  font-size: clamp(40px, 9vw, 140px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-
-
-.footer__bottom {
-  position: relative;
-  z-index: 2;
-  padding: 32px 6% 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 0;
-
-}
-
-
 .footer__legal {
-  display: flex;
-  gap: 28px;
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
+@media (max-width: 900px) {
+  .footer__info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .footer__nav {
+    min-height: auto;
+    padding: 24px 0;
+    border-inline: 0;
+    border-block: 1px solid var(--accent);
+  }
+}
 
 @media (max-width: 770px) {
   .footer {
-    gap: 56px;
-    padding: 56px 24px 20px;
-  }
-
-  .footer__info {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .footer__heading {
-    margin-bottom: 24px;
-    font-size: 20px;
-  }
-
-  .footer__links {
-    font-size: 22px;
+    padding: 40px 6% 24px;
   }
 
   .footer__bottom {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    font-size: 12px;
+    gap: 16px;
+    margin-top: 32px;
+    text-align: center;
   }
 
   .footer__legal {
+    display: flex;
+    justify-content: center;
     gap: 20px;
   }
 }
@@ -1003,23 +969,6 @@
     align-self: center;
   }
 
-  /* Footer: remove stacked padding and oversized links */
-  .footer {
-    gap: 32px;
-    padding: 0;
-  }
-
-  .footer__cover {
-    padding: var(--section-space) 6% 40px;  }
-
-  .footer__links {
-    font-size: 14px;
-  }
-
-  .footer__bottom {
-    padding: 24px 6%;
-    font-size: 13px;
-  }
 }
 
 
