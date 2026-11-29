@@ -46,46 +46,29 @@ function Bedrifter() {
       }
     }
 
-    const bedrifterPin = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "+=150%",
-      pin: true,
-
-      onEnterBack: (self) => {
-        const about = section.parentElement.nextElementSibling;
-        const scroll = self.scroll();
-        const beforeStart = scroll < self.start;
-        const aboutTop = about.getBoundingClientRect().top;
-
-        // Finish any remaining animation before changing the layout.
-        gsap.killTweensOf(timeline);
-        timeline.progress(1).pause();
-        contentReveal.progress(1).pause();
-        hasRevealed = true;
-
-        self.kill();
-        section.classList.add("bedrifter--complete");
-        gsap.set(".bedrifter__title", { y: 0 });
-
-        // Preserve the visible position of the following section.
-        self.scroll(
-          beforeStart
-            ? scroll
-            : scroll + about.getBoundingClientRect().top - aboutTop
-        );
-
-        ScrollTrigger.refresh();
-      },
-    });
-
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: section,
-        start: () => bedrifterPin.start,
-        end: () => bedrifterPin.end,
-        scrub: 1,
-        once: true,
+        start: "top top",
+        end: "+=100%",
+        pin: true,
+        toggleActions: "play none none none",
+      },
+      onComplete: () => {
+        const trigger = timeline.scrollTrigger;
+        if (!trigger) return;
+
+        const wasPinned = trigger.isActive;
+        const topBefore = section.getBoundingClientRect().top;
+
+        // Release the section as soon as the timed animation finishes.
+        trigger.kill();
+        ScrollTrigger.refresh();
+
+        // Keep the section in place when removing the temporary pin space.
+        if (wasPinned) {
+          window.scrollBy(0, section.getBoundingClientRect().top - topBefore);
+        }
       },
     });
 
@@ -93,7 +76,7 @@ function Bedrifter() {
       width: "100%",
       height: "100%",
       borderRadius: 0,
-      duration: 1,
+      duration: 1.8,
       ease: "none",
     }, 0);
 
@@ -103,18 +86,14 @@ function Bedrifter() {
       ease: "none",
     }, 0);
 
-    // Start the text reveal when the photo reaches the same stage as before.
-    timeline.call(revealContent, [], 0.5);
+    // Reveal the text together with the photo, without extra scrolling.
+    timeline.call(revealContent, [], 0);
 
     timeline.to(".bedrifter__overlay", {
       opacity: 0.5,
       duration: 0.5,
       ease: "none",
-    }, 0.5);
-
-    return () => {
-      section.classList.remove("bedrifter--complete");
-    };
+    }, 0);
 
   }, { scope: sectionRef });
 
