@@ -1,11 +1,39 @@
-// import { useRef, useState } from "react"
+import { useRef } from "react"
+import { useGSAP } from "@gsap/react"
+import gsap from "gsap"
 import heroImage from "../assets/images/hero.webp"
 
+gsap.registerPlugin(useGSAP)
+
 function Hero() {
+    const sectionRef = useRef(null)
+
+    useGSAP(() => {
+        const media = gsap.matchMedia()
+
+        media.add("(prefers-reduced-motion: no-preference)", () => {
+            const reveal = gsap.timeline()
+
+            reveal.from(".hero__content", {
+                y: 30,
+                duration: 0.7,
+                ease: "power1.inOut",
+            }, 0)
+
+            reveal.from(".hero__content", {
+                opacity: 0,
+                duration: 0.9,
+                ease: "power1.inOut",
+            }, 0)
+        })
+
+        return () => media.revert()
+    }, { scope: sectionRef })
 
     return (
         <section 
-        className="hero" 
+        className="hero"
+        ref={sectionRef}
         id="home" 
         aria-label="hero"
         >
