@@ -512,6 +512,11 @@
 
 
 
+.services__link {
+  align-self: flex-start;
+}
+
+
 /* Shared sticky image window */
 
 .services__visual {
