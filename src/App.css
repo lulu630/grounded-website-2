@@ -22,7 +22,6 @@
   color: var(--hover-on-dark);
 } */
 
-.site-header__link:hover,
 /* .hero__button:hover, */
 .services__link:hover,
 .about__link:hover,
@@ -201,9 +200,9 @@
 }
 
 
-/* .site-header__link:hover {
-  color: var(--accent);
-} */
+.site-header__link:hover {
+  color: var(--hover-on-dark);
+}
 
 
 .site-header__toggle {
@@ -283,6 +282,33 @@
   background-size: cover;
   background-position: center;
   position: relative;
+}
+
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(12 25 18 / 82%) 0,
+      rgb(12 25 18 / 78%) 64px,
+      rgb(12 25 18 / 62%) 96px,
+      rgb(12 25 18 / 38%) 128px,
+      rgb(12 25 18 / 16%) 160px,
+      rgb(12 25 18 / 4%) 184px,
+      rgb(12 25 18 / 0%) 208px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(12 25 18 / 68%) 0%,
+      rgb(12 25 18 / 68%) 54%,
+      rgb(12 25 18 / 12%) 75%,
+      rgb(12 25 18 / 0%) 100%
+    );
 }
 
 
@@ -368,19 +394,15 @@
   }
 
   .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
     background: linear-gradient(
       180deg,
-      rgb(0 0 0 / 45%) 0%,
-      rgb(0 0 0 / 25%) 20%,
-      rgb(0 0 0 / 8%) 30%,
-      rgb(0 0 0 / 8%) 40%,
-      rgb(0 0 0 / 70%) 65%,
-      rgb(0 0 0 / 75%) 100%
+      rgb(12 25 18 / 62%) 0%,
+      rgb(12 25 18 / 60%) 14%,
+      rgb(12 25 18 / 8%) 32%,
+      rgb(12 25 18 / 8%) 44%,
+      rgb(12 25 18 / 62%) 54%,
+      rgb(12 25 18 / 75%) 65%,
+      rgb(12 25 18 / 78%) 100%
     );
   }
 
