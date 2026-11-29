@@ -58,7 +58,22 @@ function Intro() {
           stede i det som faktisk skjer.
         </p>
 
-        <p className="intro__programs">Sjekk våre programmer ↓</p>
+        <p className="intro__programs">
+          Sjekk våre programmer
+          <svg
+            className="intro__arrow"
+            viewBox="0 0 18 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M9 3V28M3 22L9 28L15 22" />
+          </svg>
+        </p>
       </div>
     </section>
   );

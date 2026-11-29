@@ -465,7 +465,17 @@
 }
 
 .intro__programs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
   margin-top: 8px;
+}
+
+.intro__arrow {
+  flex: none;
+  width: 0.65em;
+  height: 1.1em;
 }
 
 
